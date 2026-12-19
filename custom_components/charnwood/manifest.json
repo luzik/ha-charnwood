@@ -20,11 +20,13 @@
   "config_flow": true,
   "dependencies": [
     "bluetooth",
-    "bluetooth_adapters"
+    "bluetooth_adapters",
+    "frontend",
+    "http"
   ],
   "documentation": "https://github.com/luzik/ha-charnwood",
   "integration_type": "device",
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/luzik/ha-charnwood/issues",
-  "version": "0.7.0"
+  "version": "0.8.2"
 }

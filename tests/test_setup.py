@@ -42,8 +42,12 @@ class TestSetup(unittest.IsolatedAsyncioTestCase):
         hass.config_entries = config_entries.ConfigEntries(hass, {})
         self.assertIn(DOMAIN, await loader.async_get_custom_components(hass))
         self.assertTrue(await bootstrap.async_load_base_functionality(hass))
-        for dependency in ("bluetooth", "bluetooth_adapters"):
+        for dependency in ("bluetooth", "bluetooth_adapters", "frontend", "http"):
             hass.config.components.add(dependency)
+        hass.http = AsyncMock()
+        register = self.enterContext(
+            patch.object(charnwood.frontend, "add_extra_js_url")
+        )
 
         matchers = await loader.async_get_bluetooth(hass)
         self.assertEqual(len([m for m in matchers if m["domain"] == DOMAIN]), 2)
@@ -92,6 +96,11 @@ class TestSetup(unittest.IsolatedAsyncioTestCase):
 
         entry = result["result"]
         self.assertEqual(entry.state, config_entries.ConfigEntryState.LOADED)
+        hass.http.async_register_static_paths.assert_awaited_once()
+        resource = hass.http.async_register_static_paths.await_args.args[0][0]
+        self.assertTrue(Path(resource.path).is_file())
+        version = (await loader.async_get_integration(hass, DOMAIN)).version
+        register.assert_called_once_with(hass, f"{resource.url_path}?v={version}")
         self.assertEqual(
             [c.kwargs["pair"] for c in connect.call_args_list], [True, True]
         )

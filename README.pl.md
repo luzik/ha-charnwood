@@ -31,6 +31,18 @@ Charnwood. Zrestartuj HA i przejdź do kroku 2 poniżej.
 
 Po aktualizacji zrestartuj HA. Zachowaj istniejący wpis i powiązanie BLE.
 
+## Karta Charnwood
+
+Po restarcie HA i dodaniu kominka odśwież stronę lub ponownie otwórz aplikację.
+W edycji pulpitu wybierz **Dodaj kartę → Charnwood**. Jeden kominek zostanie
+wybrany automatycznie. Jeśli masz kilka, wybierz urządzenie w edytorze i zapisz
+kartę. Dla kolejnego kominka dodaj osobną kartę. Nie dodawaj ręcznie zasobu JS.
+
+Dotknij temperatury paleniska, aby otworzyć szczegóły encji i dostępną historię.
+Przyciski regulują poziom spalania lub temperaturę zadaną zależnie od trybu.
+Rozwiń sekcję pod kartą, aby przełączyć wydłużone spalanie i sprawdzić
+pozycje przepustnic. Tryb serwisowy pozostaje poza kartą.
+
 ## Sterowanie
 
 - **Wybór trybu pracy** przełącza między automatyką a regulacją pokojową.
@@ -54,7 +66,10 @@ Przy zmianie trybu HA zapisuje kolejno tryb (`0x0F`), poziom spalania
 (`0x12`) i temperaturę zadaną (`0x03`). Obie nastawy pochodzą z odczytu
 wykonanego tuż przed przełączeniem. Integracja nie przechowuje ich osobno.
 Osobna regulacja zmienia tylko jeden rejestr.
-Po zmianie trybu lub regulacji HA czeka 6 sekund przed odczytem kontrolnym.
+Karta pokazuje żądaną zmianę podczas oczekiwania na odpowiedź.
+Po zmianie temperatury zadanej lub poziomu spalania HA sprawdza wynik po sekundzie.
+Jeśli odczyt nie potwierdzi zmiany, HA sprawdza go ponownie około 6 sekund po zapisie.
+Po zmianie trybu HA czeka 6 sekund przed odczytem kontrolnym.
 W tym czasie kolejne operacje dla tego kominka czekają w kolejce.
 W razie przerwania część ustawień mogła już zostać zastosowana. HA sprawdza wynik po zapisie
 i nie ponawia komendy. W razie błędu sprawdź stan na kominku.

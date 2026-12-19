@@ -16,6 +16,12 @@ Tested on an **Aire 500 Intelligent** with Home Assistant 2026.12.2 and ESPHome 
 
 Home Assistant chooses the Bluetooth adapter. Switching proxies may require pairing again. The stove may replace an older unused pairing. Removing the integration does not clear stored Bluetooth bonds. For updates, keep the existing entry and restart Home Assistant.
 
+## Charnwood dashboard card
+
+After restarting Home Assistant and setting up the stove, refresh your browser or reopen the app. Edit a dashboard and select **Add card → Charnwood**. A single stove is selected automatically. For multiple stoves, choose the device in the editor and save one card per stove. The integration registers the JavaScript resource automatically.
+
+Tap the firebox temperature for entity details and available history. The buttons adjust the burn level or target temperature depending on the mode. Expand the lower section to toggle extended burn and check valve positions. Service mode is excluded from the card.
+
 ## Everyday use
 
 The integration polls every 10 seconds. It reads firebox, room and board temperatures, the thermostat target, combustion phase and intensity, valve positions, burn timer, mode, dial, door, refuel indicators and controller status. Device details come from optional BLE metadata. The update URL is parsed locally to identify the model.
@@ -25,7 +31,7 @@ The integration polls every 10 seconds. It reads firebox, room and board tempera
 - Extended burn and fuel alerts have separate switches.
 - Regular adjustments require a suitable burn phase, closed door and valid readings without alarms. The mode selector also requires a valid burn level.
 
-Use controls under direct supervision. Avoid simultaneous commands from the mobile app and Home Assistant. Quick numeric changes are grouped over 0.7 seconds. Mode changes use three sequential writes and can partially apply if interrupted. After changing mode or a numeric setting, allow six seconds for verification. A failed verification does not trigger a retry. Check the physical stove before another attempt. The integration does not replace alarms or stove safety systems.
+Use controls under direct supervision. Avoid simultaneous commands from the mobile app and Home Assistant. Quick numeric changes are grouped over 0.7 seconds. Mode changes use three sequential writes and can partially apply if interrupted. The card shows the requested change while waiting. Burn level and target temperature are checked one second after writing and, if still unconfirmed, again around six seconds after writing. Mode changes retain the six-second verification delay. A failed verification does not trigger a retry. Check the physical stove before another attempt. The integration does not replace alarms or stove safety systems.
 
 ### Experimental service mode
 

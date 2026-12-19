@@ -295,8 +295,22 @@ class CharnwoodCoordinator(DataUpdateCoordinator[Readings]):
                             "GATT 0x%02x acknowledged %s", index, payload.hex()
                         )
                 if field in SETTINGS:
-                    # Keep this stove's transactions serialized through readback.
-                    await asyncio.sleep(SETTLE_SECONDS)
+                    # A single setting may settle earlier than a mode sequence.
+                    deadline = monotonic() + SETTLE_SECONDS
+                    if key in ("dial_position", "setpoint") and SETTLE_SECONDS > 1:
+                        await asyncio.sleep(1)
+                        if not self._closed:
+                            early = await async_read_all(client, keys=SETTINGS)
+                            if (
+                                early.get(field) == value
+                                and early.get("mode") == before["mode"]
+                                and early.keys() >= SETTINGS
+                            ):
+                                self.async_set_updated_data(before | early)
+                                return
+                        await asyncio.sleep(max(0, deadline - monotonic()))
+                    else:
+                        await asyncio.sleep(SETTLE_SECONDS)
                     if self._closed:
                         raise HomeAssistantError(
                             translation_domain=DOMAIN, translation_key="unconfirmed"

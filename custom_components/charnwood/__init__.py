@@ -1,8 +1,15 @@
 """Charnwood BLE stove integration."""
 
+from pathlib import Path
+
+from homeassistant.components import frontend
+from homeassistant.components.http import StaticPathConfig
 from homeassistant.const import EVENT_HOMEASSISTANT_STOP, Platform
 from homeassistant.core import Event, HomeAssistant
+from homeassistant.helpers.typing import ConfigType
+from homeassistant.loader import async_get_integration
 
+from .const import DOMAIN
 from .coordinator import CharnwoodConfigEntry, CharnwoodCoordinator
 
 PLATFORMS = (
@@ -12,6 +19,18 @@ PLATFORMS = (
     Platform.SELECT,
     Platform.SWITCH,
 )
+
+
+async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
+    """Register the bundled card once, independently of stove connections."""
+    integration = await async_get_integration(hass, DOMAIN)
+    path = Path(__file__).parent / "frontend" / "charnwood-card.js"
+    url = f"/{DOMAIN}/{path.name}"
+    await hass.http.async_register_static_paths(
+        [StaticPathConfig(url, str(path), False)]
+    )
+    frontend.add_extra_js_url(hass, f"{url}?v={integration.version}")
+    return True
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: CharnwoodConfigEntry) -> bool:

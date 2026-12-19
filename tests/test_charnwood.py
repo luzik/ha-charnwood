@@ -456,6 +456,22 @@ class TestCharnwood(unittest.IsolatedAsyncioTestCase):
                 self.assertFalse(switch.is_on)
                 self.assertEqual(write.await_args.args[1], bytes(length))
 
+        with (
+            patch.object(module, "async_read_all") as read,
+            patch.object(module.asyncio, "sleep") as wait,
+        ):
+            write.reset_mock()
+            changed = {**before, "dial_position": 4}
+            read.side_effect = [before, changed]
+            await c.async_adjust("dial_position", 4)
+            self.assertEqual(wait.await_args_list, [call(0.7), call(1)])
+            self.assertEqual(c.data["dial_position"], 4)
+            read.side_effect = [room, room, {**room, "setpoint": 23.5}]
+            await c.async_adjust("setpoint", 23.5)
+            self.assertEqual(wait.await_count, 5)
+            self.assertEqual(c.data["setpoint"], 23.5)
+            self.assertEqual(write.await_count, 2)
+
     @patch("custom_components.charnwood.coordinator.SETTLE_SECONDS", 0)
     async def test_service_air(self):
         from custom_components.charnwood import coordinator as module
