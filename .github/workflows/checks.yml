@@ -1,0 +1,27 @@
+name: Checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  hassfest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: home-assistant/actions/hassfest@master
+  hacs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hacs/action@main
+        with:
+          category: integration
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run HA tests with simulated Bluetooth
+        run: >-
+          docker run --rm --network none --entrypoint python3
+          -v "$GITHUB_WORKSPACE:/project:ro" -w /project
+          ghcr.io/home-assistant/home-assistant:2026.12.2
+          -B -m unittest discover -s tests -v

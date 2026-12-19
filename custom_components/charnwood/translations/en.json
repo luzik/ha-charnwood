@@ -1,0 +1,207 @@
+{
+  "title": "Charnwood",
+  "config": {
+    "flow_title": "Charnwood ({address})",
+    "step": {
+      "user": {
+        "title": "Select a Charnwood stove",
+        "data": {
+          "address": "Stove"
+        }
+      },
+      "confirm": {
+        "title": "Add Charnwood stove",
+        "description": "Home Assistant will connect to {address} over Bluetooth and add sensors and controls. If the stove button flashes blue, press it. A new bond may replace the oldest unused bond.\n\nOnly use the controls while attending the stove."
+      }
+    },
+    "progress": {
+      "connecting": "Connecting to the stove. If the stove button flashes blue, press it."
+    },
+    "error": {
+      "not_in_range": "The stove is out of range. Check that an active Bluetooth proxy is available.",
+      "cannot_connect": "Could not connect and read the temperature. Check proxy availability and range. Press the stove button if it flashes blue while connecting.",
+      "pairing_unsupported": "The selected Bluetooth adapter does not support pairing.",
+      "missing_characteristic": "The device does not expose the expected firebox temperature characteristic.",
+      "invalid_temperature": "The stove returned an invalid firebox temperature reading."
+    },
+    "abort": {
+      "already_configured": "This stove is already configured.",
+      "no_devices_found": "No new Charnwood stoves found. Check that the stove appears in the Bluetooth panel and the proxy supports active connections."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "stove_temperature": {
+        "name": "Firebox temperature"
+      },
+      "intensity": {
+        "name": "Burn intensity"
+      },
+      "room_temperature": {
+        "name": "Room temperature"
+      },
+      "board_temperature": {
+        "name": "Controller temperature"
+      },
+      "setpoint": {
+        "name": "Room temperature setpoint"
+      },
+      "mode": {
+        "name": "Operating mode",
+        "state": {
+          "automatic": "Automatic",
+          "room_temperature": "Room temperature",
+          "test": "Test"
+        }
+      },
+      "burn_cycle": {
+        "name": "Burn phase",
+        "state": {
+          "startup": "Startup",
+          "lighting": "Lighting",
+          "early_burn": "Early burn",
+          "early_burn_inefficient": "Early burn inefficient",
+          "steady_efficient": "Steady efficient",
+          "steady_inefficient": "Steady inefficient",
+          "late_efficient": "Late efficient",
+          "late_inefficient": "Late inefficient",
+          "char": "Char",
+          "overnight": "Overnight",
+          "overfire": "Overfire",
+          "standby": "Standby",
+          "test": "Test",
+          "sleep": "Sleep",
+          "power_cut": "Power cut",
+          "chimney_fire": "Chimney fire",
+          "emc_test": "Emc test",
+          "pid_calibration": "Pid calibration",
+          "lighting_e": "Lighting e",
+          "early_burn_e": "Early burn e",
+          "steady_efficient_e": "Steady efficient e",
+          "steady_inefficient_e": "Steady inefficient e",
+          "char_e": "Char e"
+        }
+      },
+      "error_code": {
+        "name": "Error code"
+      },
+      "dial_position": {
+        "name": "Dial position"
+      },
+      "special_mode": {
+        "name": "Special state code"
+      },
+      "burn_minutes": {
+        "name": "Burn time counter"
+      },
+      "valve_1": {
+        "name": "Air inlet 1 opening"
+      },
+      "valve_2": {
+        "name": "Air inlet 2 opening"
+      },
+      "valve_3": {
+        "name": "Air inlet 3 opening"
+      },
+      "rssi": {
+        "name": "Bluetooth signal (RSSI)"
+      },
+      "ble_adapter": {
+        "name": "Active Bluetooth adapter"
+      },
+      "control_status": {
+        "name": "Adjustment status",
+        "state": {
+          "available": "Available",
+          "overfire": "Overfire",
+          "fault": "Controller fault",
+          "door": "Door open",
+          "special": "Special mode",
+          "missing": "Missing or invalid readings",
+          "inactive": "Inactive burn phase",
+          "dial": "Invalid dial position",
+          "service_locked": "Service adjustment locked"
+        }
+      },
+      "error_description": {
+        "name": "Controller code description",
+        "state": {
+          "ok": "No fault",
+          "storage": "Storage or file error",
+          "wifi": "Wi-Fi status or configuration",
+          "server": "Update server unreachable",
+          "verification": "Update file verification",
+          "esp_update": "ESP32 update failed",
+          "controller_update": "Controller update failed",
+          "log": "Log read error",
+          "ble_sleep": "BLE modem failed to sleep",
+          "ble_wake": "BLE modem failed to wake",
+          "no_update": "No update available",
+          "serial": "Serial number error",
+          "certificate": "Certificate read error",
+          "unrecognized": "Unrecognized code"
+        }
+      }
+    },
+    "binary_sensor": {
+      "door_open": {
+        "name": "Door"
+      },
+      "burning": {
+        "name": "Burning"
+      },
+      "overfire": {
+        "name": "Overfire"
+      },
+      "overnight": {
+        "name": "Extended burn"
+      },
+      "check_fuel": {
+        "name": "Refuelling needed"
+      },
+      "fuel_alert": {
+        "name": "Fuel alerts enabled"
+      },
+      "fault": {
+        "name": "Controller fault"
+      }
+    },
+    "number": {
+      "dial_position": {
+        "name": "Burn level"
+      },
+      "setpoint": {
+        "name": "Room temperature target"
+      },
+      "test_air": {
+        "name": "Test air control"
+      }
+    },
+    "select": {
+      "mode": {
+        "name": "Operating mode selection",
+        "state": {
+          "automatic": "Automatic",
+          "room_temperature": "Room temperature",
+          "test": "Test (service)"
+        }
+      }
+    },
+    "switch": {
+      "overnight": {
+        "name": "Extended burn"
+      },
+      "fuel_alert": {
+        "name": "Fuel alerts enabled"
+      }
+    }
+  },
+  "exceptions": {
+    "blocked": {
+      "message": "Control unavailable. Check the mode, stove status, connection and requested value."
+    },
+    "unconfirmed": {
+      "message": "Change not confirmed. Check the stove settings before trying again."
+    }
+  }
+}

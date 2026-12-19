@@ -1,0 +1,207 @@
+{
+  "title": "Charnwood",
+  "config": {
+    "flow_title": "Charnwood ({address})",
+    "step": {
+      "user": {
+        "title": "Wybierz kominek Charnwood",
+        "data": {
+          "address": "Kominek"
+        }
+      },
+      "confirm": {
+        "title": "Dodaj kominek Charnwood",
+        "description": "Home Assistant połączy się przez Bluetooth z {address} i doda pomiary oraz sterowanie. Jeśli przycisk kominka zamiga na niebiesko, naciśnij go. Nowe powiązanie może zastąpić najstarsze nieużywane powiązanie.\n\nUżywaj sterowania tylko pod nadzorem."
+      }
+    },
+    "progress": {
+      "connecting": "Trwa łączenie z kominkiem. Jeśli przycisk zacznie migać na niebiesko, naciśnij go."
+    },
+    "error": {
+      "not_in_range": "Kominek jest poza zasięgiem. Sprawdź dostępność aktywnego proxy Bluetooth.",
+      "cannot_connect": "Nie udało się połączyć i odczytać temperatury. Sprawdź zasięg, dostępność proxy i przycisk kominka. Jeśli miga na niebiesko, naciśnij go podczas łączenia.",
+      "pairing_unsupported": "Wybrany adapter Bluetooth nie obsługuje parowania.",
+      "missing_characteristic": "Urządzenie nie udostępnia oczekiwanej charakterystyki temperatury paleniska.",
+      "invalid_temperature": "Kominek zwrócił nieprawidłowy pomiar temperatury paleniska."
+    },
+    "abort": {
+      "already_configured": "Ten kominek jest już skonfigurowany.",
+      "no_devices_found": "Nie znaleziono nowych kominków Charnwood. Sprawdź, czy kominek jest widoczny w panelu Bluetooth i czy proxy obsługuje aktywne połączenia."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "stove_temperature": {
+        "name": "Temperatura paleniska"
+      },
+      "intensity": {
+        "name": "Intensywność spalania"
+      },
+      "room_temperature": {
+        "name": "Temperatura pomieszczenia"
+      },
+      "board_temperature": {
+        "name": "Temperatura elektroniki"
+      },
+      "setpoint": {
+        "name": "Temperatura zadana"
+      },
+      "mode": {
+        "name": "Tryb pracy",
+        "state": {
+          "automatic": "Automatyczny",
+          "room_temperature": "Temperatura pomieszczenia",
+          "test": "Testowy"
+        }
+      },
+      "burn_cycle": {
+        "name": "Faza spalania",
+        "state": {
+          "startup": "Uruchamianie",
+          "lighting": "Rozpalanie",
+          "early_burn": "Wczesne spalanie",
+          "early_burn_inefficient": "Nieefektywne wczesne spalanie",
+          "steady_efficient": "Efektywne spalanie stabilne",
+          "steady_inefficient": "Nieefektywne spalanie stabilne",
+          "late_efficient": "Efektywne spalanie końcowe",
+          "late_inefficient": "Nieefektywne spalanie końcowe",
+          "char": "Żar",
+          "overnight": "Spalanie nocne",
+          "overfire": "Przegrzanie",
+          "standby": "Czuwanie",
+          "test": "Test",
+          "sleep": "Uśpienie",
+          "power_cut": "Brak zasilania",
+          "chimney_fire": "Reakcja na pożar komina",
+          "emc_test": "Test EMC",
+          "pid_calibration": "Kalibracja PID",
+          "lighting_e": "Rozpalanie E",
+          "early_burn_e": "Wczesne spalanie E",
+          "steady_efficient_e": "Efektywne spalanie stabilne E",
+          "steady_inefficient_e": "Nieefektywne spalanie stabilne E",
+          "char_e": "Żar E"
+        }
+      },
+      "error_code": {
+        "name": "Kod błędu"
+      },
+      "dial_position": {
+        "name": "Pozycja pokrętła"
+      },
+      "special_mode": {
+        "name": "Kod stanu specjalnego"
+      },
+      "burn_minutes": {
+        "name": "Licznik czasu spalania"
+      },
+      "valve_1": {
+        "name": "Otwarcie przepustnicy 1"
+      },
+      "valve_2": {
+        "name": "Otwarcie przepustnicy 2"
+      },
+      "valve_3": {
+        "name": "Otwarcie przepustnicy 3"
+      },
+      "rssi": {
+        "name": "Sygnał Bluetooth (RSSI)"
+      },
+      "ble_adapter": {
+        "name": "Aktywny adapter Bluetooth"
+      },
+      "control_status": {
+        "name": "Stan regulacji",
+        "state": {
+          "available": "Dostępna",
+          "overfire": "Przegrzanie",
+          "fault": "Usterka sterownika",
+          "door": "Otwarte drzwiczki",
+          "special": "Stan specjalny",
+          "missing": "Brak prawidłowych odczytów",
+          "inactive": "Nieaktywna faza spalania",
+          "dial": "Nieprawidłowa pozycja pokrętła",
+          "service_locked": "Blokada regulacji serwisowej"
+        }
+      },
+      "error_description": {
+        "name": "Opis kodu sterownika",
+        "state": {
+          "ok": "Brak usterki",
+          "storage": "Karta pamięci lub pliki",
+          "wifi": "Stan lub konfiguracja Wi-Fi",
+          "server": "Brak połączenia z serwerem aktualizacji",
+          "verification": "Weryfikacja plików aktualizacji",
+          "esp_update": "Błąd aktualizacji ESP32",
+          "controller_update": "Błąd aktualizacji sterownika",
+          "log": "Błąd odczytu dziennika",
+          "ble_sleep": "Modem BLE nie przeszedł w uśpienie",
+          "ble_wake": "Modem BLE nie wybudził się",
+          "no_update": "Brak dostępnej aktualizacji",
+          "serial": "Błąd numeru seryjnego",
+          "certificate": "Błąd odczytu certyfikatu",
+          "unrecognized": "Nierozpoznany kod"
+        }
+      }
+    },
+    "binary_sensor": {
+      "door_open": {
+        "name": "Drzwiczki"
+      },
+      "burning": {
+        "name": "Spalanie"
+      },
+      "overfire": {
+        "name": "Przegrzanie"
+      },
+      "overnight": {
+        "name": "Wydłużone spalanie"
+      },
+      "check_fuel": {
+        "name": "Potrzeba dołożenia opału"
+      },
+      "fuel_alert": {
+        "name": "Powiadomienia o opale"
+      },
+      "fault": {
+        "name": "Usterka sterownika"
+      }
+    },
+    "number": {
+      "dial_position": {
+        "name": "Poziom spalania"
+      },
+      "setpoint": {
+        "name": "Ustaw temperaturę pokojową"
+      },
+      "test_air": {
+        "name": "Dopływ powietrza (test)"
+      }
+    },
+    "select": {
+      "mode": {
+        "name": "Wybór trybu pracy",
+        "state": {
+          "automatic": "Automatyczny",
+          "room_temperature": "Temperatura pomieszczenia",
+          "test": "Testowy (serwis)"
+        }
+      }
+    },
+    "switch": {
+      "overnight": {
+        "name": "Wydłużone spalanie"
+      },
+      "fuel_alert": {
+        "name": "Powiadomienia o opale"
+      }
+    }
+  },
+  "exceptions": {
+    "blocked": {
+      "message": "Regulacja niedostępna. Sprawdź tryb, stan kominka, połączenie i wartość nastawy."
+    },
+    "unconfirmed": {
+      "message": "Nie potwierdzono zmiany. Sprawdź ustawienia na kominku przed kolejną próbą."
+    }
+  }
+}

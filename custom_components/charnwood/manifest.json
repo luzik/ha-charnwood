@@ -1,0 +1,27 @@
+{
+  "domain": "charnwood",
+  "name": "Charnwood",
+  "bluetooth": [
+    {
+      "connectable": true,
+      "service_uuid": "116eff00-d316-476f-b90e-e8b186ac4bc5"
+    },
+    {
+      "connectable": true,
+      "service_uuid": "2a51ff00-8045-425a-99bb-60ac5015c409"
+    }
+  ],
+  "codeowners": [
+    "@luzik"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "bluetooth",
+    "bluetooth_adapters"
+  ],
+  "documentation": "https://github.com/luzik/ha-charnwood",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/luzik/ha-charnwood/issues",
+  "version": "0.7.0"
+}
