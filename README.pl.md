@@ -1,5 +1,10 @@
 # Charnwood dla Home Assistanta
 
+[![Checks](https://github.com/luzik/ha-charnwood/actions/workflows/checks.yml/badge.svg)](https://github.com/luzik/ha-charnwood/actions/workflows/checks.yml)
+[![Version](https://img.shields.io/badge/version-0.8.2-blue)](custom_components/charnwood/manifest.json)
+[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.12.2%2B-18bcf2)](hacs.json)
+[![MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 Integracja lokalna BLE udostępnia 25 odczytów i 6 elementów sterujących na karcie
 jednego urządzenia. Utrzymuje połączenie z kominkiem, zajmuje jeden slot aktywnego
 proxy i odświeża pomiary co 10 sekund. Działa bez MQTT, chmury i OpenWood.
@@ -9,7 +14,29 @@ i model Aire z adresu aktualizacji firmware. Nie otwiera tego adresu. Brak danyc
 identyfikacyjnych nie blokuje pomiarów. Automatyczna nazwa wpisu zmienia się
 na przykład na „Charnwood Aire 500”. Własne nazwy pozostają bez zmian.
 
+<img src="docs/stove-light.png" width="47%" alt="Charnwood · Automatic"> <img src="docs/stove-dark.png" width="47%" alt="Charnwood · Thermostat">
+
+*Podgląd karty z przykładowymi danymi w jasnym i ciemnym motywie.*
+
+## Zgodność z kominkami
+
+Producent wymienia te cztery modele w opisie aplikacji [Charnwood Control](https://play.google.com/store/apps/details?id=com.charnwood.charnwoodcontrol_v2). Możliwe, że integracja działa z całą tą grupą urządzeń I-Blu. Wspólna aplikacja nie gwarantuje jednak identycznego protokołu BLE.
+
+| Model | Testy integracji | Firmware |
+| --- | --- | --- |
+| Aire 500 Intelligent | Potwierdzono z HA 2026.12.2 i ESPHome Bluetooth Proxy | `2.3.84 - 2.1.80` |
+| Aire 300 Intelligent | Do sprawdzenia | — |
+| Aire 700 Intelligent | Do sprawdzenia | — |
+| Skye E700 | Do sprawdzenia | — |
+
+Masz inny model lub firmware? [Daj znać, co działa](https://github.com/luzik/ha-charnwood/issues/new), także jeśli HA nie wykrywa kominka. Podaj model, wersję firmware, rodzaj połączenia (adapter lub proxy) oraz wynik wykrywania, parowania i odczytu temperatury. Pomiń numer seryjny i adres Bluetooth. Na niesprawdzonym modelu zacznij od samych odczytów.
+
 ## Instalacja przez HACS
+
+Najpierw pobierz integrację w HACS. Po restarcie HA użyj drugiego przycisku.
+
+[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=luzik&repository=ha-charnwood&category=integration)
+[![Add integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=charnwood)
 
 W HACS wybierz **Niestandardowe repozytoria**, dodaj
 `https://github.com/luzik/ha-charnwood` w kategorii **Integracja** i pobierz

@@ -1,12 +1,39 @@
 # Charnwood for Home Assistant
 
+[![Checks](https://github.com/luzik/ha-charnwood/actions/workflows/checks.yml/badge.svg)](https://github.com/luzik/ha-charnwood/actions/workflows/checks.yml)
+[![Version](https://img.shields.io/badge/version-0.8.2-blue)](custom_components/charnwood/manifest.json)
+[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.12.2%2B-18bcf2)](hacs.json)
+[![MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 [Polski](README.pl.md)
 
-Monitor and control a Charnwood Aire Intelligent stove over local Bluetooth Low Energy. Home Assistant connects directly through a Bluetooth adapter or an active ESPHome Bluetooth proxy. No account, MQTT broker, cloud service or additional daemon is needed.
+Monitor and control a Charnwood I-Blu stove over local Bluetooth Low Energy. Home Assistant connects directly through a Bluetooth adapter or an active ESPHome Bluetooth proxy. No account, MQTT broker, cloud service or additional daemon is needed.
 
-Tested on an **Aire 500 Intelligent** with Home Assistant 2026.12.2 and ESPHome Bluetooth Proxy. Other models and firmware versions are unverified. This independent community integration is unaffiliated with Charnwood.
+This independent community integration is unaffiliated with Charnwood.
+
+<img src="docs/stove-light.png" width="47%" alt="Charnwood · Automatic"> <img src="docs/stove-dark.png" width="47%" alt="Charnwood · Thermostat">
+
+*Dashboard previews with sample data in light and dark themes.*
+
+## Stove compatibility
+
+Charnwood lists these four models for its [Charnwood Control](https://play.google.com/store/apps/details?id=com.charnwood.charnwoodcontrol_v2) app. This integration may work across the whole group of I-Blu stoves, but the shared app does not guarantee identical BLE protocols.
+
+| Model | Integration testing | Firmware |
+| --- | --- | --- |
+| Aire 500 Intelligent | Confirmed with HA 2026.12.2 and ESPHome Bluetooth Proxy | `2.3.84 - 2.1.80` |
+| Aire 300 Intelligent | Unverified | — |
+| Aire 700 Intelligent | Unverified | — |
+| Skye E700 | Unverified | — |
+
+Using another model or firmware? [Share your results](https://github.com/luzik/ha-charnwood/issues/new), even if discovery fails. Please include the model, firmware, adapter or proxy, and whether discovery, pairing and temperature readings worked. Omit serial numbers and Bluetooth addresses. Start with readings only on unverified models.
 
 ## Installation
+
+Download via HACS first. After restarting Home Assistant, use the second button.
+
+[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=luzik&repository=ha-charnwood&category=integration)
+[![Add integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=charnwood)
 
 1. In HACS, open **Custom repositories**. Add `https://github.com/luzik/ha-charnwood` as an **Integration**, then download Charnwood. For manual installation, copy `custom_components/charnwood` to your Home Assistant `custom_components` folder.
 2. Restart Home Assistant. Under **Settings → Bluetooth**, check that a connectable adapter can see the stove. A proxy needs a free active connection slot for the persistent connection.
