@@ -11,6 +11,9 @@
       "service_uuid": "2a51ff00-8045-425a-99bb-60ac5015c409"
     }
   ],
+  "categories": [
+    "climate.thermostats_heating"
+  ],
   "codeowners": [
     "@luzik"
   ],
