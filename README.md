@@ -1,7 +1,7 @@
 # Charnwood for Home Assistant
 
 [![Checks](https://github.com/luzik/ha-charnwood/actions/workflows/checks.yml/badge.svg)](https://github.com/luzik/ha-charnwood/actions/workflows/checks.yml)
-[![Version](https://img.shields.io/badge/version-0.8.2-blue)](custom_components/charnwood/manifest.json)
+[![Version](https://img.shields.io/badge/version-0.8.3-blue)](custom_components/charnwood/manifest.json)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.12.2%2B-18bcf2)](hacs.json)
 [![MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
