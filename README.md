@@ -1,7 +1,7 @@
 # Charnwood for Home Assistant
 
 [![Checks](https://github.com/luzik/ha-charnwood/actions/workflows/checks.yml/badge.svg)](https://github.com/luzik/ha-charnwood/actions/workflows/checks.yml)
-[![Version](https://img.shields.io/badge/version-0.8.3-blue)](custom_components/charnwood/manifest.json)
+[![Version](https://img.shields.io/badge/version-0.8.4-blue)](custom_components/charnwood/manifest.json)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.12.2%2B-18bcf2)](hacs.json)
 [![MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -47,7 +47,9 @@ Home Assistant chooses the Bluetooth adapter. Switching proxies may require pair
 
 After restarting Home Assistant and setting up the stove, refresh your browser or reopen the app. Edit a dashboard and select **Add card → Charnwood**. A single stove is selected automatically. For multiple stoves, choose the device in the editor and save one card per stove. The integration registers the JavaScript resource automatically.
 
-Tap the firebox temperature for entity details and available history. The buttons adjust the burn level or target temperature depending on the mode. Expand the lower section to toggle extended burn and check valve positions. Service mode is excluded from the card.
+Tap a reading, combustion phase or active mode for details and available history. Choose a burn level (1–5) or temperature using the slider and tap **Set** to send one command. The ± buttons adjust by one step. Expand the lower section to toggle extended burn and check valve positions. Service mode is excluded from the card.
+
+For five pairs of burn phases, HA and the card omit the E suffix on electronic phases (codes 18–22). The corresponding phases (1, 2, 4, 5, 8) carry a P for “passive”. This display convention does not establish whether the controller is inactive.
 
 ## Everyday use
 

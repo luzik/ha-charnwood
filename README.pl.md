@@ -1,7 +1,7 @@
 # Charnwood dla Home Assistanta
 
 [![Checks](https://github.com/luzik/ha-charnwood/actions/workflows/checks.yml/badge.svg)](https://github.com/luzik/ha-charnwood/actions/workflows/checks.yml)
-[![Version](https://img.shields.io/badge/version-0.8.3-blue)](custom_components/charnwood/manifest.json)
+[![Version](https://img.shields.io/badge/version-0.8.4-blue)](custom_components/charnwood/manifest.json)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.12.2%2B-18bcf2)](hacs.json)
 [![MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -65,10 +65,13 @@ W edycji pulpitu wybierz **Dodaj kartę → Charnwood**. Jeden kominek zostanie
 wybrany automatycznie. Jeśli masz kilka, wybierz urządzenie w edytorze i zapisz
 kartę. Dla kolejnego kominka dodaj osobną kartę. Nie dodawaj ręcznie zasobu JS.
 
-Dotknij temperatury paleniska, aby otworzyć szczegóły encji i dostępną historię.
-Przyciski regulują poziom spalania lub temperaturę zadaną zależnie od trybu.
+Dotknij odczytu, fazy spalania lub aktywnego trybu, aby zobaczyć szczegóły i dostępną historię.
+Suwakiem wybierz poziom spalania (1–5) lub temperaturę i dotknij **Ustaw**.
+Przesuwanie suwaka nie wysyła poleceń. Przyciski ± zmieniają ustawienie o jeden krok.
 Rozwiń sekcję pod kartą, aby przełączyć wydłużone spalanie i sprawdzić
 pozycje przepustnic. Tryb serwisowy pozostaje poza kartą.
+
+Dla pięciu par faz spalania karta i HA pomijają końcówkę E przy fazach elektronicznych (kody 18–22). Ich odpowiedniki (1, 2, 4, 5, 8) wyróżnia litera P od „pasywny”. To umowne oznaczenie w integracji. Nie potwierdza wyłączenia sterownika.
 
 ## Sterowanie
 

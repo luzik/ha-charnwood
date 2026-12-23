@@ -234,7 +234,13 @@ class TestCharnwood(unittest.IsolatedAsyncioTestCase):
 
         self.assertEqual(decode(2, bytes.fromhex("0000ac41")), 21.5)
         self.assertEqual(decode(0x14, (256).to_bytes(4, "little")), 75)
-        self.assertEqual(decode(0x0D, (18).to_bytes(4, "little")), "lighting_e")
+        for code, phase in (
+            (10, "test"),
+            (11, "overfire"),
+            (12, "standby"),
+            (18, "lighting_e"),
+        ):
+            self.assertEqual(decode(0x0D, code.to_bytes(4, "little")), phase)
         self.assertEqual(decode(0x0F, bytes([1])), "room_temperature")
         self.assertEqual(decode(0x12, bytes([5])), 5)
         self.assertEqual(decode(0x12, bytes([1, 2])), 1)
@@ -502,6 +508,9 @@ class TestCharnwood(unittest.IsolatedAsyncioTestCase):
         adjusted = dict(test, dial_position=25)
         c.async_set_updated_data(cold)
         self.assertIn("test", mode.options)
+        for data, key, target in ((cold, "mode", "test"), (test, "test_air", 25)):
+            blocked = dict(data, burn_cycle="overfire")
+            self.assertFalse(module.can_adjust(blocked, key, target))
         self.assertFalse(air.available)
         hot = dict(cold, burn_cycle="lighting_e", stove_temperature=255)
         self.assertFalse(module.can_adjust(hot, "mode", "test"))

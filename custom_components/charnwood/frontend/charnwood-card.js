@@ -83,16 +83,23 @@ class CharnwoodCard extends HTMLElement {
         button:disabled{opacity:.55;cursor:default}
         button[aria-pressed=true]{background:var(--primary-color);color:var(--text-primary-color);opacity:1}
         nav button{flex:1;font-size:13px;overflow-wrap:anywhere}
-        #heat{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;
+        #heat{border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;
           background:linear-gradient(120deg,color-mix(in srgb,var(--ember) 17%,transparent),transparent);
           margin:14px 0;font-size:clamp(26px,8vw,40px);font-weight:500;line-height:1.2;padding:16px 4px}
-        #heat small{display:block;font-weight:400;margin-top:5px}
+        button.history{background:transparent;padding:0;min-height:32px}
+        button.history.row{width:100%;text-align:left}
+        button.history:not(:disabled):hover{text-decoration:underline}
+        #link,#phase,#nightLabel,#door,#fuel{font-size:13px;color:var(--secondary-text-color)}
+        #temp,#phase{display:block;width:100%}
+        #alert button{color:inherit;text-decoration:underline;margin-right:8px}
+        #slider{min-width:0;flex:1;accent-color:var(--primary-color);height:40px}
+        #apply{min-width:8.5em;font-size:14px;background:var(--primary-color);color:var(--text-primary-color)}
         svg{width:42px;fill:var(--ember);transform-origin:50% 95%}
         @media(prefers-reduced-motion:no-preference){svg.lit{animation:flicker var(--speed) ease-in-out infinite alternate}}
         @keyframes flicker{to{transform:scale(.94,1.08) rotate(3deg)}}
         .row{margin:9px 0;flex-wrap:wrap}
         nav,.adjust,details{margin-top:14px}
-        .adjust button{width:48px;font-size:22px}
+        .adjust button:not(.history){width:48px;font-size:22px}
         .adjust{text-align:center;font-size:20px}
         .adjust small{display:block}
         summary{cursor:pointer}
@@ -108,23 +115,27 @@ class CharnwoodCard extends HTMLElement {
         .valve b{min-width:56px;text-align:right}
       </style>
       <ha-card>
-        <header><span id="title"></span><small id="link"></small></header>
+        <header><span id="title"></span><button class="history" id="link"></button></header>
         <div id="alert" role="status"></div>
         <div id="body">
-          <button id="heat"><svg viewBox="0 0 48 60" aria-hidden="true">
+          <div id="heat" style="box-sizing:border-box"><svg viewBox="0 0 48 60" aria-hidden="true">
             <path fill-rule="evenodd" d="M22 1C25 16 6 21 5 36Q4 56 24 59Q48 56 43 32Q41 23 35 18Q36 26 31 29Q35 12 22 1M24 55Q10 51 24 32Q39 51 24 55"/>
-          </svg><div><div id="temp"></div><small id="phase"></small></div></button>
-          <div class="row"><span id="roomLabel"></span><b id="room"></b></div>
-          <div class="row"><span id="powerLabel"></span><b id="power"></b></div>
-          <meter max="100" aria-labelledby="powerLabel"></meter>
+          </svg><div><button class="history" id="temp"></button><button class="history" id="phase"></button></div></div>
+          <button class="history row" id="roomHistory"><span id="roomLabel"></span><b id="room"></b></button>
+          <button class="history row" id="powerHistory"><span id="powerLabel"></span><b id="power"></b>
+          <meter max="100" aria-labelledby="powerLabel"></meter></button>
           <nav><button id="automatic"></button><button id="room_temperature"></button></nav>
-          <div class="adjust"><button id="minus">−</button><div><small id="setting"></small><b id="value"></b></div><button id="plus">+</button></div>
+          <div class="adjust"><button id="minus">−</button><button class="history" id="settingHistory"><small id="setting"></small><b id="value"></b></button><button id="plus">+</button></div>
+          <div class="row" id="quick" hidden>
+            <input id="slider" type="range" aria-labelledby="setting">
+            <button id="apply"></button>
+          </div>
           <div id="progress" role="status" hidden></div>
           <div id="error" role="alert"></div>
-          <div class="row"><span id="door"></span><span id="fuel"></span></div>
+          <div class="row"><button class="history" id="door"></button><button class="history" id="fuel"></button></div>
           <details><summary></summary>
-            <div class="row"><span id="nightLabel"></span><ha-switch id="overnight" aria-labelledby="nightLabel"></ha-switch></div>
-            ${[1,2,3].map(n => `<div class="row valve"><span id="label${n}"></span><meter max="100" aria-labelledby="label${n}"></meter><b id="v${n}"></b></div>`).join("")}
+            <div class="row"><button class="history" id="nightLabel"></button><ha-switch id="overnight" aria-labelledby="nightLabel"></ha-switch></div>
+            ${[1,2,3].map(n => `<button class="history row valve" id="valve${n}"><span id="label${n}"></span><meter max="100" aria-labelledby="label${n}"></meter><b id="v${n}"></b></button>`).join("")}
           </details>
         </div>
       </ha-card>`;
@@ -168,6 +179,8 @@ class CharnwoodCard extends HTMLElement {
     text("#title", ids ? nameFor(hass, this.idKey) : "Charnwood");
     $("#body").hidden = !ids;
     if (!ids) {
+      this.sliderSource = null;
+      $("#link").disabled = true;
       text("#link", "");
       text("#alert", t("Wybierz kominek w edytorze karty.", "Select a stove in the card editor."));
       return;
@@ -179,18 +192,38 @@ class CharnwoodCard extends HTMLElement {
     const fire = sensor("stove_temperature");
     const online = valid(fire);
     text("#link", online ? t("Połączono", "Connected") : t("Brak odczytu", "No reading"));
-    const warnings = [];
+    const history = (button, entity) => {
+      button.disabled = !entity;
+      button.title = t("Szczegóły i historia", "Details and history");
+      button.onclick = () => this.dispatchEvent(new CustomEvent("hass-more-info", {
+        detail: { entityId: entity.entity_id }, bubbles: true, composed: true,
+      }));
+    };
+    history($("#link"), fire);
+    $("#link").title = t("Dostępność odczytu paleniska", "Firebox reading availability");
+    $("#heat").onclick = event => {
+      if (!event.target.closest("button")) $("#temp").click();
+    };
+    history($("#temp"), fire);
+    history($("#phase"), sensor("burn_cycle"));
+    history($("#roomHistory"), sensor("room_temperature"));
+    history($("#powerHistory"), sensor("intensity"));
+    history($("#door"), flag("door_open"));
+    history($("#fuel"), flag("check_fuel"));
+    history($("#nightLabel"), flag("overnight"));
+    const alert = $("#alert");
+    alert.replaceChildren();
     for (const key of ["overfire", "fault", "check_fuel", "door_open"]) {
-      if (flag(key)?.state === "on") warnings.push(flag(key).attributes.friendly_name || key);
+      const entity = flag(key);
+      if (entity?.state !== "on") continue;
+      const button = document.createElement("button");
+      button.className = "history";
+      button.textContent = entity.attributes.friendly_name || key;
+      history(button, entity);
+      alert.append(button);
     }
-    text("#alert", warnings.join(" · "));
     text("#temp", format(fire));
     text("#phase", format(sensor("burn_cycle")));
-    $("#heat").title = t("Temperatura paleniska i historia", "Firebox temperature and history");
-    $("#heat").disabled = !fire;
-    $("#heat").onclick = () => this.dispatchEvent(new CustomEvent("hass-more-info", {
-      detail: { entityId: fire.entity_id }, bubbles: true, composed: true,
-    }));
     const power = sensor("intensity");
     const intensity = valid(power) ? Number(power.state) : 0;
     const hot = flag("overfire")?.state === "on";
@@ -211,7 +244,12 @@ class CharnwoodCard extends HTMLElement {
       const button = $("#" + option);
       text("#" + option, option === "automatic" ? t("Automatyczny", "Automatic") : t("Temperatura", "Thermostat"));
       button.setAttribute("aria-pressed", String(mode === option));
-      button.disabled = this.busy || !online || mode === option || mode === "test" ||
+      if (mode === option) {
+        history(button, sensor("mode"));
+        continue;
+      }
+      button.title = "";
+      button.disabled = this.busy || !online || mode === "test" ||
         !valid(selector) || !selector.attributes.options?.includes(option);
       button.onclick = () => this.send(selector, "select_option", { option }, button.textContent);
     }
@@ -223,15 +261,54 @@ class CharnwoodCard extends HTMLElement {
     text("#value", format(valid(number) ? number : sensor(key)));
     $(".adjust").hidden = !normal;
     $("nav").hidden = !normal;
-    if (mode === "test") text("#alert", [...warnings, t("Tryb serwisowy", "Service mode")].join(" · "));
+    history($("#settingHistory"), sensor(key) || number);
+    if (mode === "test") {
+      const service = document.createElement("button");
+      service.className = "history";
+      service.textContent = t("Tryb serwisowy", "Service mode");
+      history(service, sensor("mode"));
+      alert.append(service);
+    }
     const { min, max, step } = number?.attributes ?? {};
+    const slider = $("#slider");
+    const apply = $("#apply");
+    const targetLabel = value => automatic ? t("Poziom ", "Level ") + value :
+      value.toLocaleString(hass.language) + " " +
+      (number.attributes.unit_of_measurement || "");
+    const adjustable = normal && valid(number) &&
+      Number.isFinite(min) && Number.isFinite(max) && step > 0;
+    $("#quick").hidden = !adjustable;
+    if (adjustable) {
+      // Preserve the draft across telemetry updates, but never across devices or setpoints.
+      const source = [this.idKey, number.entity_id, number.state, min, max, step].join("/");
+      if (this.sliderSource !== source || this.busy || !online) {
+        Object.assign(slider, { min, max, step, value: number.state });
+        this.sliderSource = source;
+      }
+      slider.disabled = this.busy || !online;
+      slider.oninput = () => {
+        const value = slider.valueAsNumber;
+        const target = targetLabel(value);
+        slider.setAttribute("aria-valuetext", target);
+        apply.textContent = t("Ustaw ", "Set ") + (automatic ? value : target);
+        apply.disabled = slider.disabled || value === Number(number.state);
+      };
+      slider.oninput();
+      apply.onclick = () => {
+        const value = slider.valueAsNumber;
+        if (apply.disabled || !slider.checkValidity()) return;
+        return this.send(number, "set_value", { value }, targetLabel(value));
+      };
+    } else {
+      this.sliderSource = null;
+      slider.disabled = apply.disabled = true;
+    }
     for (const direction of [-1, 1]) {
       const button = $(direction === 1 ? "#plus" : "#minus");
       const value = Number((Number(number?.state) + direction * step).toFixed(4));
       button.disabled = this.busy || !online || !normal || !valid(number) || !(value >= min && value <= max);
       button.onclick = () => {
-        const target = automatic ? t("Poziom ", "Level ") + value :
-          value.toLocaleString(hass.language) + " " + (number.attributes.unit_of_measurement || "");
+        const target = targetLabel(value);
         return this.send(number, "set_value", { value }, target);
       };
     }
@@ -253,6 +330,7 @@ class CharnwoodCard extends HTMLElement {
     };
     for (const n of [1,2,3]) {
       const valve = sensor("valve_" + n);
+      history($("#valve" + n), valve);
       text("#label" + n, t("Przepustnica ", "Valve ") + n);
       text("#v" + n, format(valve));
       const meter = $("#label" + n).nextElementSibling;

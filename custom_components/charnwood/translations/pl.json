@@ -58,14 +58,14 @@
         "name": "Faza spalania",
         "state": {
           "startup": "Uruchamianie",
-          "lighting": "Rozpalanie",
-          "early_burn": "Wczesne spalanie",
+          "lighting": "Rozpalanie P",
+          "early_burn": "Wczesne spalanie P",
           "early_burn_inefficient": "Nieefektywne wczesne spalanie",
-          "steady_efficient": "Efektywne spalanie stabilne",
-          "steady_inefficient": "Nieefektywne spalanie stabilne",
+          "steady_efficient": "Efektywne spalanie stabilne P",
+          "steady_inefficient": "Nieefektywne spalanie stabilne P",
           "late_efficient": "Efektywne spalanie końcowe",
           "late_inefficient": "Nieefektywne spalanie końcowe",
-          "char": "Żar",
+          "char": "Żar P",
           "overnight": "Spalanie nocne",
           "overfire": "Przegrzanie",
           "standby": "Czuwanie",
@@ -75,11 +75,11 @@
           "chimney_fire": "Reakcja na pożar komina",
           "emc_test": "Test EMC",
           "pid_calibration": "Kalibracja PID",
-          "lighting_e": "Rozpalanie E",
-          "early_burn_e": "Wczesne spalanie E",
-          "steady_efficient_e": "Efektywne spalanie stabilne E",
-          "steady_inefficient_e": "Nieefektywne spalanie stabilne E",
-          "char_e": "Żar E"
+          "lighting_e": "Rozpalanie",
+          "early_burn_e": "Wczesne spalanie",
+          "steady_efficient_e": "Efektywne spalanie stabilne",
+          "steady_inefficient_e": "Nieefektywne spalanie stabilne",
+          "char_e": "Żar"
         }
       },
       "error_code": {

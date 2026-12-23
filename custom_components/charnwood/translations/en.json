@@ -58,14 +58,14 @@
         "name": "Burn phase",
         "state": {
           "startup": "Startup",
-          "lighting": "Lighting",
-          "early_burn": "Early burn",
+          "lighting": "Lighting P",
+          "early_burn": "Early burn P",
           "early_burn_inefficient": "Early burn inefficient",
-          "steady_efficient": "Steady efficient",
-          "steady_inefficient": "Steady inefficient",
+          "steady_efficient": "Steady efficient P",
+          "steady_inefficient": "Steady inefficient P",
           "late_efficient": "Late efficient",
           "late_inefficient": "Late inefficient",
-          "char": "Char",
+          "char": "Char P",
           "overnight": "Overnight",
           "overfire": "Overfire",
           "standby": "Standby",
@@ -75,11 +75,11 @@
           "chimney_fire": "Chimney fire",
           "emc_test": "Emc test",
           "pid_calibration": "Pid calibration",
-          "lighting_e": "Lighting e",
-          "early_burn_e": "Early burn e",
-          "steady_efficient_e": "Steady efficient e",
-          "steady_inefficient_e": "Steady inefficient e",
-          "char_e": "Char e"
+          "lighting_e": "Lighting",
+          "early_burn_e": "Early burn",
+          "steady_efficient_e": "Steady efficient",
+          "steady_inefficient_e": "Steady inefficient",
+          "char_e": "Char"
         }
       },
       "error_code": {

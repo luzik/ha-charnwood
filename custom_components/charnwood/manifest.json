@@ -28,5 +28,5 @@
   "integration_type": "device",
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/luzik/ha-charnwood/issues",
-  "version": "0.8.3"
+  "version": "0.8.4"
 }
